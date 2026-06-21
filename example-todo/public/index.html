@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CryptoSQL · Encrypted Todos</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1>CryptoSQL Todos</h1>
+        <p class="sub">
+          Passkey login. Your todo text is encrypted <em>in your browser</em>;
+          the server only ever stores ciphertext.
+        </p>
+      </header>
+
+      <section id="auth" class="card">
+        <label for="username">Username</label>
+        <input id="username" type="text" autocomplete="username webauthn" placeholder="e.g. ada" />
+        <div class="row">
+          <button id="registerBtn" class="secondary">Create passkey</button>
+          <button id="loginBtn">Log in</button>
+        </div>
+        <p class="hint">
+          New here? <strong>Create passkey</strong> first, then <strong>Log in</strong>.
+          Requires a platform passkey that supports the WebAuthn PRF extension
+          (Touch ID, Face ID, Windows Hello, or a modern synced passkey).
+        </p>
+      </section>
+
+      <section id="app" class="card" hidden>
+        <div class="appbar">
+          <span>Signed in as <strong id="who"></strong></span>
+          <button id="logoutBtn" class="link">Log out</button>
+        </div>
+
+        <form id="addForm" class="addrow">
+          <input id="newTodo" type="text" placeholder="Add a todo…" autocomplete="off" />
+          <button type="submit">Add</button>
+        </form>
+
+        <ul id="todoList" class="todos"></ul>
+
+        <p class="cipher-note">
+          The grey <code>code</code> after each item is the start of what the
+          server actually stores for that row — opaque ciphertext. Open
+          <code>server/todos.db</code> and look at the <code>payload</code>
+          column to confirm the plaintext is never there.
+        </p>
+      </section>
+
+      <p id="status" role="status"></p>
+
+      <footer>
+        <small>
+          Reference app for the CryptoSQL pattern. Protects against database
+          leaks — <em>not</em> a secure messenger. Metadata (timestamps, row
+          existence, sharing graph) is not hidden.
+        </small>
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
